@@ -11,6 +11,15 @@ export function createReviewSet({ name, pack, rows }) {
     Array.isArray(rows) && rows.length > 0 && rows.length <= 500,
     "Select 1–500 successful rows",
   );
+  const identities = new Set();
+  for (const row of rows) {
+    const id = row?.record?.id;
+    ensure(
+      !identities.has(id),
+      "Décision en double / Duplicate decision record / Decisión duplicada",
+    );
+    identities.add(id);
+  }
   const cases = rows.map((row) => {
     ensure(
       row.record?.inputFingerprint === fingerprint(row.state),

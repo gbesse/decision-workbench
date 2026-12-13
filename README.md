@@ -174,3 +174,11 @@ Ejecute `npm run demo:radar-refresh` para ver cómo una actualización BOAMP sin
 ## Contrôle d’adoption · Adoption check · Comprobación de adopción
 
 [Français : essayer un cas concret](examples/adoption-check.md) · [English: try a concrete case](examples/adoption-check.md) · [Español: pruebe un caso concreto](examples/adoption-check.md).
+
+## Mise à jour / Update / Actualización
+
+Les doublons de décisions sont détectés avant le calcul des empreintes et le rejeu de la politique.
+
+Reject repeated decision IDs before fingerprinting and policy replay.
+
+Rechazar identificadores de decisión repetidos antes de calcular huellas y reproducir la política.

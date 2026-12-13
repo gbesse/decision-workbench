@@ -27,7 +27,9 @@ test("radar CLI parses commercial filters and runs the complete product offline"
   let output = "";
   await runRadarCli(
     ["--demo", "--limit", "4", "--max-calls", "3", "--format", "json"],
-    { stdout: { write: (chunk) => (output += chunk) } },
+    {
+      stdout: { write: (chunk) => (output += chunk) },
+    },
   );
   const radar = JSON.parse(output);
   assert.deepEqual(radar.counts, { pursue: 1, investigate: 1, ignore: 2 });
@@ -60,11 +62,17 @@ test("impact CLI parses the French aliases and rejects unsafe ambiguity", () => 
   );
 });
 
-test("impact CLI runs the complete dated civic product offline and emits reusable JSON", async () => {
+test("impact CLI runs the complete dated civic product offline and emits reusable JSON", async (t) => {
+  t.mock.timers.enable({
+    apis: ["Date"],
+    now: new Date("2026-10-01T12:00:00Z"),
+  });
   let output = "";
   await runImpactCli(
     ["--demo", "--depuis", "2026-09-20", "--limit", "3", "--format", "json"],
-    { stdout: { write: (chunk) => (output += chunk) } },
+    {
+      stdout: { write: (chunk) => (output += chunk) },
+    },
   );
   const watch = JSON.parse(output);
   assert.equal(watch.company.siren, "356000000");
@@ -101,7 +109,9 @@ test("portfolio CLI enforces one global budget and emits an offline aggregate", 
   let output = "";
   await runPortfolioCli(
     ["--demo", "--input", input, "--max-calls", "4", "--format", "json"],
-    { stdout: { write: (chunk) => (output += chunk) } },
+    {
+      stdout: { write: (chunk) => (output += chunk) },
+    },
   );
   const portfolio = JSON.parse(output);
   assert.equal(portfolio.counts.companies, 2);
