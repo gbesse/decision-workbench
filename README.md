@@ -113,15 +113,15 @@ bounded batch. Corrections remain separate from the original judgment. Decision 
 an adjudication before exporting development or holdout cases.
 
 ```js
-import { extract, mapState } from "@gbesse/decision-workbench/statebridge";
+import { extract, mapState } from '@gbesse/decision-workbench/statebridge';
 
 const source = await extract({
-  name: "tickets.csv",
-  format: "csv",
-  content: "text\nPlease refund the invoice",
+  name: 'tickets.csv',
+  format: 'csv',
+  content: 'text\nPlease refund the invoice',
 });
-const { state, evidence } = mapState(source, "1", {
-  text: { source: "text", type: "string" },
+const { state, evidence } = mapState(source, '1', {
+  text: { source: 'text', type: 'string' },
 });
 ```
 
@@ -174,3 +174,11 @@ Ejecute `npm run demo:radar-refresh` para ver cómo una actualización BOAMP sin
 ## Contrôle d’adoption · Adoption check · Comprobación de adopción
 
 [Français : essayer un cas concret](examples/adoption-check.md) · [English: try a concrete case](examples/adoption-check.md) · [Español: pruebe un caso concreto](examples/adoption-check.md).
+
+## Mise à jour / Update / Actualización
+
+Les doublons de décisions sont détectés avant le calcul des empreintes et le rejeu de la politique.
+
+Reject repeated decision IDs before fingerprinting and policy replay.
+
+Rechazar identificadores de decisión repetidos antes de calcular huellas y reproducir la política.
